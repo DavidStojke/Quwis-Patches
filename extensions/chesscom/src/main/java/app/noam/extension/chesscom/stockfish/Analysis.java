@@ -98,6 +98,7 @@ public final class Analysis {
 
     /** The board's view state got a new position. */
     public static void onPosition(Object position) {
+        MAIN.post(() -> Utils.toast("onPosition enabled=" + enabled() + " activity=" + (Utils.topActivity() == null ? "none" : Utils.topActivity().getClass().getName())));
         if (position == null || !enabled()) return;
         // The first position is set while the screen is still being created.
         Activity activity = Utils.topActivity();
