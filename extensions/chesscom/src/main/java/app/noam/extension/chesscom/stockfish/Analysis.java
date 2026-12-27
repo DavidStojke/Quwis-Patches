@@ -35,7 +35,7 @@ public final class Analysis {
         "com.chess.features.analysis.selfengineless.AnalysisSelfEnginelessActivity",
         "com.chess.features.explorer.GameExplorerActivity",
         "com.chess.features.live.archive.ArchivedLiveGameActivity",
-	"com.chess.features.gameplayv6.LiveGameV6Activity",
+	"com.chess.realchess.ui.gam e.RealGameActivity",
         "com.chess.features.versusbots.archive.ArchivedBotGameActivityV2"
     ));
     private static final String REVIEW_SCREEN = "com.chess.gamereview.v2.GameReviewActivity";
