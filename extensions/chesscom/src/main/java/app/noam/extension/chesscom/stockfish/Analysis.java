@@ -103,6 +103,7 @@ public final class Analysis {
         Activity activity = Utils.topActivity();
         if (activity == null) return;
         String name = activity.getClass().getName();
+        MAIN.post(() -> Utils.toast("seen: " + name));
         boolean withBar = SCREENS.contains(name);
         if (!withBar && !ARROW_SCREENS.contains(name)) return;
         String fen = fen(position);
