@@ -98,14 +98,13 @@ public final class Analysis {
 
     /** The board's view state got a new position. */
     public static void onPosition(Object position) {
-        MAIN.post(() -> Utils.toast("onPosition enabled=" + enabled() + " activity=" + (Utils.topActivity() == null ? "none" : Utils.topActivity().getClass().getName())));
         if (position == null || !enabled()) return;
         // The first position is set while the screen is still being created.
         Activity activity = Utils.topActivity();
         if (activity == null) return;
         String name = activity.getClass().getName();
         boolean withBar = SCREENS.contains(name);
-        if (!withBar && !ARROW_SCREENS.contains(name)) return;
+        if (!withBar && !ARROW_SCREENS.contains(name)) { MAIN.post(() -> Utils.toast("not allowed: " + name.substring(Math.max(0, name.length() - 40)))); return; }
         String fen = fen(position);
         if (fen == null) { MAIN.post(() -> Utils.toast("fen null for " + position.getClass().getName())); return; }
         if (fen == null) return;
