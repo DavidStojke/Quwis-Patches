@@ -106,6 +106,7 @@ public final class Analysis {
         boolean withBar = SCREENS.contains(name);
         if (!withBar && !ARROW_SCREENS.contains(name)) return;
         String fen = fen(position);
+        if (fen == null) { MAIN.post(() -> Utils.toast("fen null for " + position.getClass().getName())); return; }
         if (fen == null) return;
         View decor = activity.getWindow().getDecorView();
         if (name.equals(REVIEW_SCREEN)) {
