@@ -30,6 +30,7 @@ import java.security.DigestOutputStream
 import java.security.MessageDigest
 import java.util.logging.Logger
 import java.util.zip.GZIPInputStream
+import org.w3c.dom.Element
 import javax.net.ssl.SSLSocket
 import javax.net.ssl.SSLSocketFactory
 
