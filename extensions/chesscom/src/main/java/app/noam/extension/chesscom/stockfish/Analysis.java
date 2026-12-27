@@ -135,6 +135,7 @@ public final class Analysis {
     }
 
     private static void analyse(String fen, WeakReference<View> screen, boolean withBar) {
+        MAIN.post(() -> Utils.toast("analyse start ctx=" + (Utils.context() != null) + " same=" + fen.equals(wanted)));
         if (!fen.equals(wanted)) return;
         Context context = Utils.context();
         if (context == null) return;
