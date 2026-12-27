@@ -207,7 +207,7 @@ public final class Arrows {
     /** Stockfish's result for the position on the board of {@code screen}. */
     public static void showEngine(View screen, int[][] moves, float score, int mate, boolean over) {
         Marks marks = marksNear(screen);
-        if (marks == null) { diagnose(screen); return; }
+        if (marks == null) return;
         marks.engineMoves = moves;
         marks.engineScore = score;
         marks.engineMate = mate;
@@ -215,8 +215,6 @@ public final class Arrows {
         marks.invalidate();
     }
 
-    private static void diagnose(View screen) { StringBuilder f = new StringBuilder(); collect(screen, f, 0); Utils.toast(f.length() == 0 ? "no board-like views" : f.toString()); }
-    private static void collect(View v, StringBuilder f, int d) { String n = v.getClass().getName().toLowerCase(); if (f.length() < 600 && d < 30) { if (n.contains("board") || n.contains("piece")) f.append(v.getClass().getSimpleName()).append(" | "); if (v instanceof ViewGroup) { ViewGroup g = (ViewGroup) v; for (int i = 0; i < g.getChildCount(); i++) collect(g.getChildAt(i), f, d + 1); } } }
     public static void clearEngine(View screen) {
         Marks marks = marksNear(screen);
         if (marks == null || (marks.engineMoves.length == 0 && Float.isNaN(marks.engineScore))) return;

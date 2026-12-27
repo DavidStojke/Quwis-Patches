@@ -104,9 +104,8 @@ public final class Analysis {
         if (activity == null) return;
         String name = activity.getClass().getName();
         boolean withBar = SCREENS.contains(name);
-        if (!withBar && !ARROW_SCREENS.contains(name)) { MAIN.post(() -> Utils.toast("not allowed: " + name.substring(Math.max(0, name.length() - 40)))); return; }
+        if (!withBar && !ARROW_SCREENS.contains(name)) return;
         String fen = fen(position);
-        if (fen == null) { MAIN.post(() -> Utils.toast("fen null for " + position.getClass().getName())); return; }
         if (fen == null) return;
         View decor = activity.getWindow().getDecorView();
         if (name.equals(REVIEW_SCREEN)) {
@@ -136,7 +135,6 @@ public final class Analysis {
     }
 
     private static void analyse(String fen, WeakReference<View> screen, boolean withBar) {
-        MAIN.post(() -> Utils.toast("analyse start ctx=" + (Utils.context() != null) + " same=" + fen.equals(wanted)));
         if (!fen.equals(wanted)) return;
         Context context = Utils.context();
         if (context == null) return;
@@ -155,7 +153,6 @@ public final class Analysis {
             searching = false;
         }
         publish(fen, result, screen, withBar);
-        MAIN.post(() -> Utils.toast("result moves=" + result.moves.size() + " valid=" + result.valid() + " depth=" + result.depth));
         MAIN.removeCallbacks(IDLE);
         MAIN.postDelayed(IDLE, IDLE_MS);
     }
