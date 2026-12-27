@@ -103,7 +103,6 @@ public final class Analysis {
         Activity activity = Utils.topActivity();
         if (activity == null) return;
         String name = activity.getClass().getName();
-        MAIN.post(() -> Utils.toast("seen: " + name));
         boolean withBar = SCREENS.contains(name);
         if (!withBar && !ARROW_SCREENS.contains(name)) return;
         String fen = fen(position);
@@ -154,6 +153,7 @@ public final class Analysis {
             searching = false;
         }
         publish(fen, result, screen, withBar);
+        MAIN.post(() -> Utils.toast("result moves=" + result.moves.size() + " valid=" + result.valid() + " depth=" + result.depth));
         MAIN.removeCallbacks(IDLE);
         MAIN.postDelayed(IDLE, IDLE_MS);
     }
