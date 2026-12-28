@@ -74,6 +74,12 @@ public final class Analysis {
     private static volatile boolean searching;
     private static boolean failed;
     private static Method fenGetter;
+    /** The latest result for the board's position, kept so the arrows can be drawn again. */
+    private static volatile int[][] lastMoves = new int[0][];
+    private static volatile float lastScore = Float.NaN;
+    private static volatile int lastMate;
+    private static volatile boolean lastOver;
+    private static volatile WeakReference<View> lastScreen = new WeakReference<>(null);
 
     private Analysis() {}
 
@@ -159,11 +165,16 @@ public final class Analysis {
 
     private static void publish(String fen, Engine.Result result, WeakReference<View> screen, boolean withBar) {
         if (!fen.equals(wanted) || !result.valid()) return;
-        int[][] moves = arrows() ? squares(result.moves) : new int[0][];
+        int[][] moves = squares(result.moves);
         float score = withBar && bar() ? result.score : Float.NaN;
+        lastMoves = moves;
+        lastScore = score;
+        lastMate = result.mate;
+        lastOver = result.over;
+        lastScreen = screen;
         MAIN.post(() -> {
             View view = screen.get();
-            if (view != null && fen.equals(wanted)) Arrows.showEngine(view, moves, score, result.mate, result.over);
+            if (view != null && fen.equals(wanted)) showLast(view);
         });
     }
 
@@ -260,5 +271,27 @@ public final class Analysis {
         SharedPreferences preferences = Features.preferences();
         if (preferences != null) preferences.edit().putBoolean(BAR, on).apply();
         wanted = null;
+    }
+
+    /**
+     * Whether the engine's arrows are shown. The engine keeps searching either way, so turning them
+     * back on shows the current result at once, without a new search.
+     */
+    public static boolean arrowsShown() {
+        return arrows();
+    }
+
+    /** Shows or hides the engine's arrows from the on-screen button; the engine keeps running. */
+    public static void setArrowsShown(boolean shown) {
+        SharedPreferences preferences = Features.preferences();
+        if (preferences != null) preferences.edit().putBoolean(ARROWS, shown).apply();
+        View view = lastScreen.get();
+        if (view != null) MAIN.post(() -> showLast(view));
+    }
+
+    /** Draws the latest result, with or without its arrows, on the screen it belongs to. */
+    private static void showLast(View view) {
+        int[][] moves = arrows() ? lastMoves : new int[0][];
+        Arrows.showEngine(view, moves, lastScore, lastMate, lastOver);
     }
 }

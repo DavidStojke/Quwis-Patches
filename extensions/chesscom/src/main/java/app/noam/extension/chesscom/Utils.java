@@ -20,6 +20,7 @@ import app.noam.extension.chesscom.crash.CrashHandler;
 import app.noam.extension.chesscom.discord.DiscordPresence;
 import app.noam.extension.chesscom.logs.AppLog;
 import app.noam.extension.chesscom.settings.Welcome;
+import app.noam.extension.chesscom.stockfish.EngineToggle;
 import app.noam.extension.chesscom.theme.Recolor;
 
 public final class Utils {
@@ -179,6 +180,11 @@ public final class Utils {
         public void onActivityResumed(Activity activity) {
             resumedActivity = new WeakReference<>(activity);
             Welcome.onScreenShown(activity);
+            try {
+                EngineToggle.onActivityResumed(activity);
+            } catch (Throwable throwable) {
+                logError("Engine button failed", throwable);
+            }
             try {
                 DiscordPresence.onActivityResumed(activity);
             } catch (Throwable throwable) {
